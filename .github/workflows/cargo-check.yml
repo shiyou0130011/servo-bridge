@@ -6,12 +6,14 @@ on:
     paths:
       - '**.rs'
       - '**.h'
+      - '.github/workflows/**'
   push:
     branches:
       - main
     paths:
       - '**.rs'
       - '**.h'
+      - '.github/workflows/**'
 
 # 需要 pull-requests: write 才能在 pull request 上留言。
 permissions:
@@ -20,7 +22,8 @@ permissions:
 
 jobs:
   cargo-check:
-    runs-on: windows-latest
+    # windows-latest currently ships an MSVC STL requiring Clang 22 for mozangle's bindgen step.
+    runs-on: windows-2022
 
     steps:
       - name: Checkout repository
