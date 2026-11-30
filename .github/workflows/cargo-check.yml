@@ -99,7 +99,8 @@ jobs:
 
             const body = [
               marker,
-              '❌ **CI 失敗：Check Servo bridge（cargo check --lib）**',
+              '> [!caution]'
+              '> Check Servo bridge（\`cargo check --lib\`）Faild ',
               '',
               `- 分支：\`${branch}\``,
               `- Workflow run：${runUrl}`,
